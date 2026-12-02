@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>善意发生 · 产品演示</title>
+<style>
+:root{
+  --red:#F04B4B;--red-dark:#D93A3A;--orange:#FF9A4C;--cream:#FFF8F4;
+  --ink:#2B2B2B;--muted:#8C8C8C;--line:#F0E6E0;--green:#49B58A;--blue:#5B8DEF;--purple:#9B7BDE;--taskgreen:#12B76A;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#EFE7E1}
+.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:30px;padding:26px}
+.phone{width:390px;height:800px;max-height:calc(100vh - 52px);background:var(--cream);border-radius:40px;border:8px solid #fff;box-shadow:0 24px 70px rgba(90,45,35,.18);overflow:hidden;display:flex;flex-direction:column;position:relative;flex:none}
+.side{width:250px;color:#6B5B54;font-size:13px;line-height:1.9}
+.side h2{font-size:18px;color:#3A2E28;margin-bottom:10px}
+.side .badge{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;margin-bottom:14px}
+.side ul{padding-left:18px;margin:8px 0}
+.side li{margin-bottom:6px}
+@media(max-width:760px){.stage{padding:0}.side{display:none}.phone{width:100vw;height:100vh;max-height:none;border-radius:0;border:0}}
+.statusbar{height:32px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;font-weight:600}
+.statusbar .dots{display:flex;gap:4px;align-items:center}
+.statusbar .dots i{display:block;width:4px;height:4px;border-radius:50%;background:var(--ink)}
+.statusbar .bars{display:flex;gap:2px;align-items:flex-end;height:10px}
+.statusbar .bars i{width:3px;background:var(--ink);border-radius:1px}
+.appbar{flex:none;padding:6px 18px 12px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:12px;background:var(--red);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px}
+.appbar h1{font-size:18px;font-weight:700;letter-spacing:.5px}
+.appbar p{font-size:11px;color:var(--muted);margin-top:1px}
+.flower-pill{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 16px 92px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tabbar{flex:none;height:66px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:5px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11px;background:none;border:0}
+.tab.active{color:var(--red);font-weight:600}
+.tab svg{width:21px;height:21px}
+.hero{background:linear-gradient(135deg,#FF7A5E,#EF444B);border-radius:20px;padding:18px;color:#fff;position:relative;overflow:hidden;margin-bottom:6px}
+.hero h2{font-size:20px;font-weight:700;margin-bottom:6px;position:relative;z-index:1}
+.hero p{font-size:12px;opacity:.92;line-height:1.6;max-width:225px;position:relative;z-index:1}
+.hero .deco{position:absolute;right:-8px;bottom:-18px;opacity:.85}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 10px}
+.sec-title h3{font-size:15px;font-weight:700}
+.sec-title span{font-size:11px;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.chip.active{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 18px rgba(120,70,50,.05)}
+.post-head{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700;flex:none}
+.post-name{font-size:13px;font-weight:600}
+.post-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:6px;background:#FFF1EC;color:var(--red);margin-left:6px}
+.post-text{font-size:13px;line-height:1.7;margin:10px 0;color:#3A3A3A}
+.post-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.mini-tag{font-size:10px;color:var(--muted);background:#F7F5F3;border-radius:6px;padding:3px 7px}
+.post-actions{display:flex;gap:20px;border-top:1px solid var(--line);padding-top:10px}
+.act{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer}
+.act.on{color:var(--red)}
+.echo-box{margin-top:10px;padding:10px;background:#FFF8F5;border-radius:10px;font-size:12px;line-height:1.6;display:none}
+.echo-box.open{display:block;animation:up .2s ease}
+.quick{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.quick button{font-size:11px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 9px;color:var(--red);cursor:pointer}
+.echo-input{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;resize:none;font-family:inherit;outline:none}
+.echo-input:focus{border-color:var(--red)}
+.fab{position:absolute;right:18px;bottom:82px;width:52px;height:52px;border-radius:18px;background:var(--red);color:#fff;border:0;box-shadow:0 8px 20px rgba(240,75,75,.35);font-size:26px;line-height:1;display:grid;place-items:center;z-index:5;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:16px;padding:14px;margin:6px 0 14px}
+.stat{text-align:center}
+.stat b{display:block;font-size:20px;color:var(--red);font-weight:700}
+.stat span{font-size:11px;color:var(--muted)}
+.seg{display:flex;background:#fff;border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:8px;font-size:13px;border-radius:9px;color:var(--muted);cursor:pointer}
+.seg button.active{background:#FFF1EC;color:var(--red);font-weight:600}
+.status{font-size:10px;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.status.wait{background:#FFF4E5;color:#D98B2B}
+.status.done{background:#E9F7F0;color:#3B9A72}
+.status.relay{background:#EEF2FF;color:#5D72C9}
+.map-wrap{position:relative;border-radius:18px;overflow:hidden;height:430px;background:#EAF3E8;margin:6px 0 12px}
+.map-wrap svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);background:none;border:0;display:flex;flex-direction:column;align-items:center;z-index:2;cursor:pointer}
+.pin .dot{position:relative;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.18);font-size:13px;font-weight:700}
+.pin .dot::after{content:'';position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--red)}
+.pin small{margin-top:9px;font-size:10px;color:#4A6B52;background:rgba(255,255,255,.9);padding:2px 6px;border-radius:6px;white-space:nowrap}
+.map-top{position:absolute;left:12px;right:12px;top:12px;z-index:3;display:flex;justify-content:space-between;align-items:center}
+.map-top span{background:rgba(255,255,255,.94);border-radius:999px;padding:6px 10px;font-size:11px;color:#47634E;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.sheet{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 8px 30px rgba(0,0,0,.14);z-index:4;display:none}
+.sheet.open{display:block;animation:up .25s ease}
+.sheet h4{font-size:14px;margin-bottom:5px}
+.sheet p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:10px}
+.primary{width:100%;border:0;background:var(--red);color:#fff;border-radius:11px;padding:11px;font-size:13px;font-weight:600;cursor:pointer}
+.primary:active{background:var(--red-dark)}
+.primary:disabled{background:#F3EDE8;color:#B6A9A1;cursor:default}
+.ghost{border:1px solid var(--line);background:#fff;color:var(--red);border-radius:11px;padding:10px 14px;font-size:12px;cursor:pointer}
+.ghost:disabled{border-color:#EEE8E3;color:#B9AFA8;background:#FAF8F6;cursor:default}
+.side button{margin-top:14px;border:1px solid #C9B9AF;background:#fff;color:#6B5B54;border-radius:10px;padding:8px 12px;font-size:12px;cursor:pointer}
+.task-entry{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 4px 18px rgba(120,70,50,.05)}
+.task-icon{width:40px;height:40px;border-radius:12px;background:#E8F7EE;display:grid;place-items:center;flex:none;color:var(--taskgreen)}
+.task-icon svg{width:22px;height:22px}
+.task-body{flex:1;min-width:0}
+.task-title{font-size:13px;font-weight:600;line-height:1.4}
+.task-title em{font-style:normal;color:var(--taskgreen);font-size:11px;font-weight:500;margin-left:5px}
+.task-desc{font-size:11px;color:var(--muted);line-height:1.5;margin-top:4px}
+.join-btn{border:0;background:var(--taskgreen);color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;flex:none}
+.join-btn:disabled{background:#BFE6CF;cursor:default}
+.metric-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.metric-row:last-child{border-bottom:0}
+.metric-row span{color:var(--muted)}
+.metric-row b{color:var(--red);font-size:13px}
+.garden{background:linear-gradient(180deg,#EAF7EE,#DFF1E4);border-radius:20px;height:330px;position:relative;overflow:hidden;margin:6px 0 12px}
+.garden-ground{position:absolute;bottom:-10px;left:-10px;right:-10px;height:70px;background:#9AD2A3;border-radius:50% 50% 0 0 / 22px 22px 0 0}
+.flower{position:absolute;width:48px;text-align:center;cursor:pointer;z-index:2}
+.flower svg{width:38px;height:46px}
+.flower span{display:block;font-size:10px;color:#3F7A52;margin-top:1px}
+.sun{position:absolute;right:16px;top:14px;width:34px;height:34px;border-radius:50%;background:#FFD98A}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
+.legend div{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.legend i{width:9px;height:9px;border-radius:50%;display:block}
+.ticker{display:flex;align-items:center;gap:7px;background:#FFF1EC;border-radius:12px;padding:9px 12px;font-size:11px;color:var(--red-dark);margin-bottom:2px}
+.ticker .pulse{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite;flex:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sub-card{background:#FFFDFB;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.verified{display:inline-block;font-size:10px;color:#3B9A72;background:#E9F7F0;border-radius:5px;padding:2px 6px;margin-left:6px}
+.org-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.org-logo{width:32px;height:32px;border-radius:10px;background:#E9F7F0;color:#3B9A72;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.relay-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
+.relay-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;gap:8px}
+.relay-head b{font-size:13px}
+.relay-head span{font-size:11px;color:var(--muted)}
+.progress{height:6px;background:#F3EDE8;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress i{display:block;height:100%;background:var(--red);border-radius:99px;transition:width .3s}
+.slots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:8px 0 12px}
+.slot{aspect-ratio:1;border:0;border-radius:6px;font-size:10px;cursor:pointer;background:#F3EDE8;color:#B6A9A1}
+.slot.done{background:#DCEFE5;color:#3B9A72}
+.slot.doing{background:var(--red);color:#fff}
+.slot.todo{background:#FFF0E6;color:#D9864A;border:1px dashed #F0B98F}
+.legend-line{display:flex;gap:12px;font-size:10px;color:var(--muted);margin-bottom:6px}
+.legend-line i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
+.thanks{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.thanks::-webkit-scrollbar{display:none}
+.thanks div{flex:none;width:142px;background:#FFF8F5;border-radius:12px;padding:10px;font-size:11px;line-height:1.6;color:#6B5A52}
+.thanks b{display:block;color:var(--red);font-size:11px;margin-bottom:3px}
+.map-filters{display:flex;gap:6px;margin:6px 0 8px;overflow-x:auto;scrollbar-width:none}
+.map-filters::-webkit-scrollbar{display:none}
+.map-filters button{flex:none;font-size:11px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:5px 10px;cursor:pointer}
+.map-filters button.active{background:var(--red);color:#fff;border-color:var(--red)}
+.map-legend{display:flex;gap:12px;font-size:10px;color:var(--muted);margin:0 2px 10px}
+.friends{display:flex;gap:8px;margin-bottom:4px}
+.friend{flex:1;background:#fff;border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer}
+.friend .avatar{margin:0 auto 6px;width:32px;height:32px;border-radius:11px;font-size:12px}
+.friend div{font-size:11px;color:var(--muted)}
+.diary{position:relative;padding-left:16px;margin-top:4px}
+.diary:before{content:'';position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.diary-item{position:relative;margin-bottom:12px;font-size:12px;cursor:pointer}
+.diary-item:before{content:'';position:absolute;left:-15px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid #fff}
+.diary-item span{color:var(--muted);font-size:11px;display:block;margin-top:2px}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.toggle{width:40px;height:22px;border-radius:99px;background:#E5DED8;position:relative;border:0;cursor:pointer;transition:.2s;flex:none}
+.toggle.on{background:var(--red)}
+.toggle:after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on:after{left:21px}
+.overlay{position:fixed;inset:0;background:rgba(35,25,20,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.overlay.open{display:flex}
+.modal{background:#fff;width:100%;max-width:360px;border-radius:20px;padding:20px;animation:up .25s ease;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal h3{font-size:16px;margin-bottom:14px}
+.form-row{margin-bottom:12px}
+.form-row label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.form-row input,.form-row select,.form-row textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px;font-family:inherit;outline:none;background:#fff}
+.form-row textarea{resize:none;line-height:1.6}
+.form-row input:focus,.form-row textarea:focus{border-color:var(--red)}
+.check{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:4px 0 14px}
+.modal-actions{display:flex;gap:10px}
+.modal-actions .primary{flex:1}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(10px);background:rgba(40,30,25,.92);color:#fff;padding:10px 16px;border-radius:999px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:60;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.review-btn{border:1px solid var(--line);background:#fff;color:var(--red);border-radius:999px;padding:5px 9px;font-size:11px;cursor:pointer;flex:none;transition:.2s}
+.review-btn.active{background:var(--red);border-color:var(--red);color:#fff}
+.modal{max-height:calc(100vh - 40px);overflow-y:auto}
+.rule{background:#FFF8F5;border-radius:12px;padding:11px 12px;margin-bottom:9px}
+.rule h4{font-size:12px;color:var(--red);margin-bottom:5px}
+.rule p{font-size:11px;color:#6B5B54;line-height:1.8}
+.rule b{color:var(--ink);font-weight:600}
+.rule-peek{display:none;background:#FFF8F5;border-radius:10px;padding:9px 10px;font-size:11px;line-height:1.75;color:#6B5B54;margin-bottom:12px}
+.rule-peek.open{display:block}
+.rule-toggle{border:0;background:none;color:var(--red);font-size:11px;padding:0 0 12px;cursor:pointer;text-align:left}
+.flag{font-size:10px;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.flag.ok{background:#E9F7F0;color:#3B9A72}
+.flag.no{background:#FFF1EC;color:var(--red)}
+.funnel-row{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:11px}
+.funnel-row span{width:64px;color:var(--muted);flex:none}
+.funnel-row i{height:8px;border-radius:99px;background:var(--red);display:block;min-width:6px}
+.funnel-row b{margin-left:auto;font-weight:600;font-size:11px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="statusbar"><span>9:41</span><div class="dots"><i></i><i></i><i></i><span class="bars"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i></span></div></div>
+    <header class="appbar">
+      <div class="brand">
+        <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.2 4.5 4.5 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="#fff"/><circle cx="12" cy="11" r="2" fill="#F04B4B"/></svg></div>
+        <div><h1>善意发生</h1><p id="subtitle">让每一份善意都有回响</p></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px"><button class="review-btn" id="reviewBtn">评审视角</button><div class="flower-pill"><span id="miniFlower"></span><span id="flowerCount">36</span></div></div>
+    </header>
+    <div class="scroll" id="scroll">
+      <section class="page active" id="page-square">
+        <div class="hero">
+          <h2>今天，让善意发生</h2>
+          <p>不必捐款，一次陪伴、一条信息、一段随手行动，都是公益的起点。</p>
+          <svg class="deco" width="120" height="110" viewBox="0 0 120 110" fill="none"><circle cx="88" cy="70" r="26" fill="#fff" opacity=".13"/><g fill="#FFE0A8"><circle cx="78" cy="62" r="9"/><circle cx="94" cy="62" r="9"/><circle cx="86" cy="74" r="9"/><circle cx="70" cy="74" r="9"/><circle cx="102" cy="74" r="9"/></g><circle cx="86" cy="69" r="6" fill="#fff"/></svg>
+        </div>
+        <div class="ticker"><i class="pulse"></i>今日已有 1,286 份善意发生 · 其中 63% 无需任何花费</div>
+        <div class="sec-title"><h3>善意广场</h3><span id="postCount"></span></div>
+        <div class="chips" id="chips"></div>
+        <div id="postList"></div>
+        <div class="sec-title"><h3>机构发布 · 可接力的真实需求</h3><span>资质已核验</span></div>
+        <div id="orgList"></div>
+          <div class="sub-card" style="margin-top:2px">
+          <div style="font-size:12px;font-weight:600;margin-bottom:5px">善意分层说明</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.7">陪伴与信息分享不强制挂接捐赠，以互动和双方确认为主；只有可被机构核验的服务与行动，才计入小红花并触发企业配捐。</div>
+          <button class="rule-toggle" data-safety style="padding:8px 0 0">查看安全与合规规则 ›</button>
+        </div>
+      </section>
+      <section class="page" id="page-echo">
+        <div class="hero" style="background:linear-gradient(135deg,#FFB37A,#F4785A)">
+          <h2>善意回响</h2>
+          <p>你送出的，被回应了吗？你收到的，想说声谢谢吗？</p>
+          <svg class="deco" width="110" height="100" viewBox="0 0 110 100" fill="none"><path d="M20 40a28 28 0 0 1 56 0 28 28 0 0 1-56 0z" fill="#fff" opacity=".14"/><path d="M30 30h40v22H50l-10 10v-10h-10z" fill="#fff" opacity=".35"/></svg>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="stSent">12</b><span>本月送出</span></div>
+          <div class="stat"><b id="stEcho">9</b><span>收到回应</span></div>
+          <div class="stat"><b id="stRelay">3</b><span>接力完成</span></div>
+        </div>
+        <div class="progress" style="margin:-8px 0 4px"><i id="echoRateBar" style="width:0%"></i></div>
+        <div style="font-size:11px;color:var(--muted);margin:0 0 12px 2px">回应率 <b id="echoRateText" style="color:var(--red)">0%</b></div>
+        <div class="sec-title" style="margin-top:4px"><h3>记录明细</h3><span>双向可追溯</span></div>
+        <div class="seg"><button class="active" data-etab="sent">我送出的善意</button><button data-etab="received">我收到的善意</button></div>
+        <div id="echoList"></div>
+        <div class="sec-title"><h3>感谢墙</h3><span>来自收到善意的人</span></div>
+        <div class="thanks">
+          <div><b>来自 张奶奶</b>谢谢你陪我聊天，那天讲起年轻时的事，我很开心。</div>
+          <div><b>来自 小宇妈妈</b>防诈骗清单帮了我大忙，已经转给家里长辈了。</div>
+          <div><b>来自 阿舟</b>我捡的瓶子被你写进了花园，原来小事真的会被看见。</div>
+        </div>
+        <div class="sec-title"><h3>善意接力时间轴</h3><span>30 天 · 可认领</span></div>
+        <div class="relay-card" id="relayCard"></div>
+      </section>
+      <section class="page" id="page-map">
+        <div class="map-filters" id="mapFilters"></div>
+        <div class="map-wrap" id="mapWrap">
+          <svg class="bg" viewBox="0 0 390 430" preserveAspectRatio="xMidYMid slice">
+            <rect width="390" height="430" fill="#EAF3E8"/>
+            <path d="M0 90h390M0 250h390M90 0v430M280 0v430" stroke="#fff" stroke-width="14"/>
+            <path d="M0 340c90-30 150 10 220-20s110-10 170-30" stroke="#BFD8F0" stroke-width="20" fill="none"/>
+            <rect x="105" y="105" width="160" height="125" rx="10" fill="#DDEBD8"/>
+            <rect x="300" y="110" width="70" height="115" rx="8" fill="#E3EEDF"/>
+            <rect x="15" y="265" width="65" height="60" rx="8" fill="#E1ECDA"/>
+            <rect x="110" y="270" width="150" height="55" rx="8" fill="#E8F0E3"/>
+            <circle cx="185" cy="168" r="34" fill="#CDE7CE"/>
+            <text x="160" y="172" font-size="11" fill="#6B9A74">望京公园</text>
+            <text x="112" y="98" font-size="11" fill="#8AA38C">阜通东大街</text>
+            <text x="300" y="330" font-size="11" fill="#7FA3B8">北小河</text>
+          </svg>
+          <div class="map-top"><span id="mapLocation">当前：望京社区（约 1km）</span><span id="mapCount">附近善意 7 件</span></div>
+          <div id="pins"></div>
+          <div class="sheet" id="mapSheet"></div>
+        </div>
+        <div class="map-legend"><span>圆点 = 可参与</span><span>浅色 = 已完成</span><span>范围 = 社区级模糊位置</span></div>
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;gap:8px">
+          <div><div style="font-size:13px;font-weight:600">只看可认领的善意</div><div style="font-size:11px;color:var(--muted);margin-top:3px">位置信息仅作社区级模糊展示</div></div>
+          <div style="display:flex;gap:6px;flex:none"><button class="ghost" id="mapToggle">全部显示</button><button class="ghost" id="privacyBtn">隐私设置</button></div>
+        </div>
+        <div class="sec-title"><h3>附近任务</h3><span>从地图落到行动</span></div>
+        <div id="taskList"></div>
+      </section>
+      <section class="page" id="page-garden">
+        <div class="hero" style="background:linear-gradient(135deg,#8FD4A0,#58B989)">
+          <h2>我的善意花园</h2>
+          <p>每一次善意都会长成一朵花；被核验的服务才计入小红花。</p>
+          <svg class="deco" width="110" height="100" viewBox="0 0 110 100" fill="none"><g fill="#fff" opacity=".35"><circle cx="75" cy="60" r="10"/><circle cx="90" cy="70" r="10"/><circle cx="68" cy="78" r="10"/><circle cx="85" cy="88" r="10"/></g></svg>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="gTotal">4</b><span>回音花</span></div>
+          <div class="stat"><b>7</b><span>连续天数</span></div>
+          <div class="stat"><b id="gRed">36</b><span>小红花</span></div>
+        </div>
+        <div class="garden" id="gardenBox"><div class="sun"></div><div class="garden-ground"></div><div id="flowers"></div></div>
+        <div class="sec-title" style="margin-top:14px"><h3>邻居的花园</h3><span>串门看看</span></div>
+        <div class="friends" id="friends"></div>
+        <div class="legend" style="margin-top:14px">
+          <div><i style="background:#49B58A"></i>陪伴花</div><div><i style="background:#5B8DEF"></i>分享花</div>
+          <div><i style="background:#FF9A4C"></i>行动花</div><div><i style="background:#F04B4B"></i>回响花</div>
+        </div>
+        <div class="sec-title"><h3>成长日记</h3><span>最近 30 天</span></div>
+        <div class="diary" id="diary"></div>
+        <div style="display:flex;gap:10px;margin-top:14px"><button class="primary" id="waterBtn">今日浇水</button><button class="ghost" id="visitBtn">去串门</button></div>
+      </section>
+      <section class="page" id="page-review">
+        <div class="hero" style="background:linear-gradient(135deg,#4A4557,#6A4E5C)">
+          <h2>评审视角 · 平台实验台</h2>
+          <svg class="deco" width="110" height="100" viewBox="0 0 110 100" fill="none"><g fill="#fff" opacity=".16"><rect x="20" y="55" width="14" height="32" rx="3"/><rect x="42" y="40" width="14" height="47" rx="3"/><rect x="64" y="25" width="14" height="62" rx="3"/><rect x="86" y="48" width="14" height="39" rx="3"/></g></svg>
+        </div>
+        <button class="ghost" id="backToDemo" style="width:100%;margin-bottom:12px">返回用户视角</button>
+        <div class="sec-title"><h3>实验设置</h3><span>灰度第 14 天</span></div>
+        <div class="card">
+          <div class="metric-row"><span>放量范围</span><b>5% 用户灰度</b></div>
+          <div class="metric-row"><span>实验组 / 对照组</span><b>1,240 / 1,238 人</b></div>
+          <div class="metric-row"><span>分组方式</span><b>按用户 ID 随机</b></div>
+          <div class="metric-row"><span>观察周期</span><b>14 天 → 30 天</b></div>
+        </div>
+        <div class="sec-title"><h3>核心指标</h3><span>由当前演示数据实时计算</span></div>
+        <div class="stats" style="margin-top:0">
+          <div class="stat"><b id="rRate">0%</b><span>回应率</span></div>
+          <div class="stat"><b id="rRelay">0%</b><span>任务接力率</span></div>
+          <div class="stat"><b id="rRepeat">0%</b><span>7 日再参与率</span></div>
+        </div>
+        <div class="card">
+          <div style="font-size:12px;font-weight:600;margin-bottom:6px">善意发生漏斗</div>
+          <div id="reviewFunnel"></div>
+          <div style="font-size:10px;color:var(--muted);margin-top:8px">曝光为试点固定值，其余步骤随当前演示数据变化。</div>
+        </div>
+        <div class="sec-title"><h3>护栏指标</h3><span>不伤害现有体系</span></div>
+        <div class="card" id="guardCard"></div>
+        <div class="sec-title"><h3>放量判定</h3><span>全部达标才进入 20%</span></div>
+        <div class="card" id="decisionCard"></div>
+        <div class="sub-card">
+          <div style="font-size:12px;font-weight:600;margin-bottom:5px">口径说明</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.8">回应率、任务接力率、7 日再参与率对应方案表 3 的主指标；护栏指标对应新增的风险维度，其中"对原有捐款额影响"用于检验新模块是否挤出募款，而非只看新模块自身数据。灰度不达标则延长观察，不直接放量。</div>
+        </div>
+      </section>
+    </div>
+    <nav class="tabbar" id="tabbar"></nav>
+    <button class="fab" id="fab">+</button>
+  </div>
+  <aside class="side">
+    <span class="badge">可运行产品演示</span>
+    <h2>善意发生</h2>
+    <p>四个模块的独立原型，模拟小程序交互。数据保存在本地浏览器，可反复操作。</p>
+    <ul>
+      <li><b>善意广场</b>：发布、筛选、回应、我也想帮</li>
+      <li><b>善意回响</b>：双栏记录、写回响、再传递</li>
+      <li><b>善意地图</b>：点位详情、认领参与、隐私提示</li>
+      <li><b>善意花园</b>：回音花、浇水、串门</li>
+    </ul>
+    <p style="font-size:11px;opacity:.7">视觉语言参考腾讯公益暖红与暖白卡片风格，非官方产品。</p>
+    <button id="reviewSideBtn">打开评审视角</button>
+    <button id="safetyBtn">查看安全与合规规则</button>
+    <button id="resetBtn">重置演示数据</button>
+  </aside>
+</div>
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const ICONS={
+ square:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+ echo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.5-.7L3 21l1.8-5.2A8.4 8.4 0 0 1 3 11.5a8.5 8.5 0 0 1 9-8.4 8.4 8.4 0 0 1 9 8.4z"/></svg>',
+ map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ garden:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2"/><path d="M12 10c-4-1-6-4-5-7 3 0 5 2 5 5M12 14c4 1 6 4 5 7-3 0-5-2-5-5"/></svg>'
+};
+const FLOWER_ICON='<svg viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="6" r="3.2" fill="#F04B4B"/><circle cx="18" cy="11" r="3.2" fill="#F04B4B"/><circle cx="15.5" cy="18" r="3.2" fill="#F04B4B"/><circle cx="8.5" cy="18" r="3.2" fill="#F04B4B"/><circle cx="6" cy="11" r="3.2" fill="#F04B4B"/><circle cx="12" cy="12" r="2.6" fill="#FFD166"/></svg>';
+const FLOWER_NAME={'陪伴':'陪伴花','知识':'分享花','行动':'行动花','回响':'回响花'};
+const FLOWER_COLOR={'陪伴':'#49B58A','知识':'#5B8DEF','行动':'#FF9A4C','回响':'#F04B4B'};
+const SEED={
+ redFlowers:36,
+ joined:[],
+ taskJoined:[],
+ relaySlots:(function(){const a=[];for(let i=1;i<=30;i++){a.push({day:i,user:i<=17?'接力者 '+String(i).padStart(2,'0'):i===18?'周老师':null,status:i<=17?'done':i===18?'doing':'todo',note:i<=17?'已完成 30 分钟线上陪伴':i===18?'进行中：周老师正在陪伴':'待认领，等你接续'})}return a})(),
+ orgNeeds:[
+  {id:1,org:'明天教室计划',title:'乡村儿童 30 天线上陪伴',need:'18/30 时段已认领',desc:'每日 30 分钟，机构核验后计入小红花。',claimed:false},
+  {id:2,org:'社区助老服务站',title:'独居老人每周电话问候',need:'还需 6 位志愿者',desc:'每次 15 分钟，可在社区服务站陪同下进行。',claimed:false}
+ ],
+ privacy:{fuzzy:true,anon:true,hideReceiver:true},
+ posts:[
+  {id:1,user:'林小满',color:'#F08A5D',time:'12 分钟前',loc:'望京社区',type:'陪伴',text:'陪楼上的张奶奶读了半小时报纸，她讲到年轻时候支教的事，眼睛亮亮的。原来陪伴真的会双向充电。',tags:['陪伴','社区','老人'],echoes:['奶奶说下次还要见你'],help:0,liked:false},
+  {id:2,user:'阿舟',color:'#5B8DEF',time:'38 分钟前',loc:'线上',type:'知识',text:'把昨晚整理的「老年人防电信诈骗 6 条」发到家族群，也贴到了社区公告栏。有需要的朋友可以自取。',tags:['知识','反诈'],echoes:['已转给我妈，谢谢','第三条特别实用'],help:2,liked:true},
+  {id:3,user:'匿名善意',color:'#9B7BDE',time:'1 小时前',loc:'朝阳公园',type:'行动',text:'跑了 3 公里顺手捡了路边 12 个瓶子，放进可回收桶。一个人的力量很小，但公园今天确实干净了一点。',tags:['环保','随手做'],echoes:['我也想去跑一圈'],help:1,liked:false},
+  {id:4,user:'周老师',color:'#49B58A',time:'2 小时前',loc:'线上',type:'求助',text:'周末需要 2 位志愿者，为乡村孩子做 30 分钟线上答疑（英语/数学均可）。机构资质已核验，欢迎接力认领。',tags:['求助','儿童','志愿'],echoes:[],help:0,liked:false}
+ ],
+ sent:[
+  {id:1,title:'陪张奶奶读报 20 分钟',date:'今天 09:12',to:'张奶奶',status:'done',kind:'陪伴',echoes:['谢谢你陪我聊天，今天很开心']},
+  {id:2,title:'分享防诈骗清单',date:'昨天 20:40',to:'社区 12 位邻居',status:'done',kind:'知识',echoes:['已转给我妈，谢谢','第三条特别实用']},
+  {id:3,title:'认领乡村儿童答疑时段',date:'11月28日',to:'明天教室计划',status:'wait',kind:'行动',echoes:[]}
+ ],
+ received:[
+  {id:1,title:'收到一条感谢',date:'今天 10:03',to:'来自 林小满',status:'done',kind:'回响',echoes:['你整理的清单帮了我大忙']},
+  {id:2,title:'被邀请接力陪伴',date:'11月29日',to:'来自 暖暖',status:'relay',kind:'接力',echoes:['把周六的时段交给你啦']}
+ ],
+ flowers:[
+  {id:1,type:'陪伴',from:'陪张奶奶读报',date:'今天',credit:true},
+  {id:2,type:'知识',from:'防诈骗清单',date:'昨天',credit:false},
+  {id:3,type:'行动',from:'公园捡瓶子',date:'昨天',credit:false},
+  {id:4,type:'回响',from:'收到感谢',date:'11月28日',credit:false}
+ ]
+};
+const PINS=[
+ {id:1,x:24,y:30,type:'陪伴',title:'陪李爷爷下棋 30 分钟',dist:'320m',need:2,desc:'社区服务站发布，需 1 位志愿者陪伴聊天。'},
+ {id:2,x:62,y:26,type:'知识',title:'教长辈使用健康码',dist:'580m',need:3,desc:'周末在社区中心，每次约 20 分钟。'},
+ {id:3,x:76,y:52,type:'行动',title:'河岸垃圾清理',dist:'900m',need:5,desc:'本周六上午 9 点集合，工具由机构提供。'},
+ {id:4,x:36,y:60,type:'回响',title:'给志愿者写一张感谢卡',dist:'410m',need:0,desc:'已有人完成，去看看这份回响。'},
+ {id:5,x:52,y:78,type:'陪伴',title:'线上陪伴乡村儿童',dist:'线上',need:4,desc:'30 分钟时段可认领，机构已核验。'},
+ {id:6,x:14,y:48,type:'知识',title:'旧书交换角值守',dist:'650m',need:2,desc:'周六下午 2 小时，整理并登记交换书目。'},
+ {id:7,x:84,y:74,type:'行动',title:'楼道清洁随手做',dist:'760m',need:0,desc:'已完成，点击查看这次善意的回响。'}
+];
+const TASKS=[
+ {id:1,title:'小区河边志愿清漂',dist:'约 260m',desc:'居民自发组织，工具与手套已备好，随时可加入。'},
+ {id:2,title:'周末旧书整理与交换',dist:'约 480m',desc:'社区图书馆缺 2 位志愿者，整理后可带走一本旧书。'},
+ {id:3,title:'为独居老人送一份午餐',dist:'约 720m',desc:'与社区服务站一起，每周六上午配送并陪聊 15 分钟。'}
+];
+const SPROUT='<svg viewBox="0 0 24 24" fill="none"><path d="M12 21v-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 13C7 12 5 8 6 4c4 0 6 3 6 7" fill="currentColor" opacity=".85"/><path d="M12 16c5-1 7-5 6-9-4 0-6 3-6 7" fill="currentColor" opacity=".6"/></svg>';
+let S;
+try{S=JSON.parse(localStorage.getItem('kindness-demo-v2'))}catch(e){}
+if(!S||!S.posts)S=JSON.parse(JSON.stringify(SEED));
+if(!S.relaySlots)S.relaySlots=JSON.parse(JSON.stringify(SEED.relaySlots));
+if(!S.orgNeeds)S.orgNeeds=JSON.parse(JSON.stringify(SEED.orgNeeds));
+if(!S.privacy)S.privacy=JSON.parse(JSON.stringify(SEED.privacy));
+if(!S.joined)S.joined=[];
+if(!S.taskJoined)S.taskJoined=[];
+if(!S.watered)S.watered=false;
+S.posts.forEach(p=>{if(typeof p.echoed!=='boolean')p.echoed=false;if(typeof p.helped!=='boolean')p.helped=false;if(typeof p.applied!=='boolean')p.applied=false});
+S.flowers.forEach(f=>{if(typeof f.credit!=='boolean')f.credit=false});
+save();
+let tab='square',lastUserTab='square',filter='全部',echoTab='sent',onlyAvailable=false,mapFilter='全部';
+function save(){try{localStorage.setItem('kindness-demo-v2',JSON.stringify(S))}catch(e){}}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000)}
+function showModal(html){document.getElementById('modal').innerHTML=html;document.getElementById('overlay').classList.add('open')}
+function closeModal(){document.getElementById('overlay').classList.remove('open')}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal()});
+function addFlower(type,from,credit){
+ S.flowers.push({id:Date.now(),type,from,date:'刚刚',credit:!!credit});
+ if(credit)S.redFlowers=(S.redFlowers||0)+1;
+ save();renderGarden();renderHeader();renderDiary();
+}
+function renderHeader(){
+ document.getElementById('flowerCount').textContent=S.redFlowers||0;
+ document.getElementById('gRed').textContent=S.redFlowers||0;
+ document.getElementById('miniFlower').innerHTML=FLOWER_ICON;
+}
+function renderTabs(){
+ document.getElementById('tabbar').innerHTML=[['square','广场'],['echo','回响'],['map','地图'],['garden','花园']].map(([k,n])=>
+  '<button class="tab '+(tab===k?'active':'')+'" data-tab="'+k+'">'+ICONS[k]+'<span>'+n+'</span></button>').join('');
+}
+function switchTab(k){
+ if(k==='review'&&tab!=='review')lastUserTab=tab;
+ tab=k;
+ const inReview=k==='review';
+ const rb=document.getElementById('reviewBtn');rb.textContent=inReview?'返回用户视角':'评审视角';rb.classList.toggle('active',inReview);
+ document.getElementById('reviewSideBtn').textContent=inReview?'返回用户视角':'打开评审视角';
+ document.getElementById('tabbar').style.opacity=inReview?'.4':'1';
+ document.getElementById('tabbar').style.pointerEvents=inReview?'none':'auto';
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+k));
+ document.getElementById('subtitle').textContent={square:'让每一份善意都有回响',echo:'送出的被回应，收到的被看见',map:'发现身边可以参与的善意',garden:'让善意长成看得见的花',review:'平台实验台 · 灰度与护栏'}[k];
+ document.getElementById('fab').style.display=k==='square'?'grid':'none';
+ document.getElementById('scroll').scrollTop=0;
+ renderTabs();renderAll();
+}
+function renderChips(){
+ const all=['全部','陪伴','知识','行动','求助'];
+ document.getElementById('chips').innerHTML=all.map(t=>'<button class="chip '+(filter===t?'active':'')+'" data-filter="'+t+'">'+t+'</button>').join('');
+}
+function renderSquare(){
+ const list=S.posts.filter(p=>filter==='全部'||p.type===filter);
+ document.getElementById('postCount').textContent=list.length+' 条善意';
+ document.getElementById('postList').innerHTML=list.map(p=>'<div class="card">'+
+  '<div class="post-head"><div class="avatar" style="background:'+p.color+'">'+p.user[0]+'</div><div><div class="post-name">'+p.user+'</div><div class="post-meta">'+p.time+' · '+p.loc+'<span class="tag">'+p.type+'</span></div></div></div>'+
+  '<div class="post-text">'+p.text+'</div>'+
+  '<div class="post-tags">'+p.tags.map(t=>'<span class="mini-tag">#'+t+'</span>').join('')+'</div>'+
+  '<div class="post-actions"><button class="act '+(p.echoed?'on':'')+'" data-act="echo" data-id="'+p.id+'">'+(p.echoed?'已回应':'回应')+' '+p.echoes.length+'</button>'+
+  '<button class="act '+(p.helped?'on':'')+'" data-act="help" data-id="'+p.id+'">'+(p.helped?'已帮忙':'我也想帮')+' '+(p.help?'· '+p.help:'')+'</button>'+
+  (p.type==='求助'?'<button class="act '+(p.applied?'on':'')+'" data-act="apply" data-id="'+p.id+'">'+(p.applied?'已申请':'申请帮助')+'</button>':'')+'</div>'+
+  '<div class="echo-box" id="echo-'+p.id+'"><div class="quick">'+['谢谢你','被你暖到了','我也想参与'].map(q=>'<button data-quick="'+q+'" data-id="'+p.id+'">'+q+'</button>').join('')+'</div>'+
+  p.echoes.map(e=>'<div>· '+e+'</div>').join('')+'<input class="echo-input" placeholder="写一句回响…" data-input="'+p.id+'"><button class="act" style="margin-top:6px;color:var(--red)" data-send="'+p.id+'">发送回响</button></div></div>').join('');
+}
+function echoStats(){
+ const withEcho=S.sent.filter(e=>e.echoes.length>0).length;
+ const sent=S.sent.length+S.posts.filter(p=>p.echoed||p.helped||p.applied).length;
+ const echoes=S.sent.reduce((n,e)=>n+e.echoes.length,0)+S.posts.reduce((n,p)=>n+p.echoes.length,0);
+ const relays=S.sent.filter(e=>e.status==='relay').length+S.received.filter(e=>e.status==='relay').length+S.relaySlots.filter(s=>s.user==='我'&&s.status==='done').length;
+ const rate=S.sent.length?Math.round(withEcho/S.sent.length*100):0;
+ document.getElementById('stSent').textContent=sent;
+ document.getElementById('stEcho').textContent=echoes;
+ document.getElementById('stRelay').textContent=relays;
+ document.getElementById('echoRateBar').style.width=rate+'%';
+ document.getElementById('echoRateText').textContent=rate+'%';
+}
+function renderEcho(){
+ const arr=S[echoTab];
+ echoStats();
+ document.getElementById('echoList').innerHTML=arr.map(e=>'<div class="card">'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font-size:13px;font-weight:600">'+e.title+'</div>'+
+  '<span class="status '+(e.status==='wait'?'wait':e.status==='relay'?'relay':'done')+'">'+(e.status==='wait'?'等待回响':e.status==='relay'?'已接力':'已回应')+'</span></div>'+
+  '<div style="font-size:11px;color:var(--muted);margin:6px 0">'+e.date+' · '+e.to+' · '+e.kind+'</div>'+
+  (e.echoes.length?'<div style="background:#FFF8F5;border-radius:10px;padding:9px;font-size:12px;line-height:1.7">'+e.echoes.map(x=>'· '+x).join('<br>')+'</div>':'')+
+  '<div style="display:flex;gap:18px;margin-top:10px"><button class="act" style="color:var(--red)" data-wwrite="'+e.id+'">写回响</button>'+
+  '<button class="act" style="color:var(--red)" data-relay="'+e.id+'">再传递</button></div></div>').join('');
+ document.querySelectorAll('[data-etab]').forEach(b=>b.classList.toggle('active',b.dataset.etab===echoTab));
+}
+function renderMap(){
+ const list=PINS.filter(p=>(!onlyAvailable||p.need>0)&&(mapFilter==='全部'||p.type===mapFilter));
+ document.getElementById('pins').innerHTML=list.map(p=>
+  '<button class="pin" style="left:'+p.x+'%;top:'+p.y+'%" data-pin="'+p.id+'"><span class="dot">'+p.type[0]+'</span><small>'+p.title.slice(0,8)+'</small></button>').join('');
+ document.getElementById('mapToggle').textContent=onlyAvailable?'显示全部':'只看可认领';
+ document.getElementById('mapCount').textContent='附近善意 '+list.length+' 件';
+ document.getElementById('mapLocation').textContent=S.privacy.fuzzy?'当前：望京社区（约 1km）':'位置已隐藏';
+}
+function openPin(id){
+ const p=PINS.find(x=>x.id===id);
+ const joined=S.joined.indexOf(id)>=0;
+ document.getElementById('mapSheet').innerHTML='<h4>'+p.title+'</h4><p>'+p.type+' · '+p.dist+' · '+(p.need?'还需 '+p.need+' 人':'已完成')+'<br>'+p.desc+'</p>'+
+  '<button class="primary" data-join="'+p.id+'" '+(joined||!p.need?'disabled style="opacity:.5"':'')+'>'+(joined?'已认领':p.need?'我参与':'已完成')+'</button>'+
+  '<button class="ghost" id="goRelay" style="width:100%;margin-top:8px">查看接力时间轴</button>'+
+  (S.privacy.hideReceiver?'<div style="font-size:10px;color:var(--muted);margin-top:8px">受助者具体位置不公开</div>':'');
+ document.getElementById('mapSheet').classList.add('open');
+}
+function flowerSVG(type){
+ const c=FLOWER_COLOR[type]||'#F04B4B';
+ return '<svg viewBox="0 0 40 48"><path d="M20 26v18" stroke="#6BAE7B" stroke-width="2.5" fill="none"/><path d="M20 36c-7-1-10-5-9-9 5 0 8 3 9 7M20 40c7-1 10-5 9-9-5 0-8 3-9 7" fill="#7FC48D"/><g fill="'+c+'"><circle cx="20" cy="11" r="7"/><circle cx="29" cy="19" r="7"/><circle cx="24" cy="29" r="7"/><circle cx="16" cy="29" r="7"/><circle cx="11" cy="19" r="7"/></g><circle cx="20" cy="21" r="5" fill="#FFD166"/></svg>';
+}
+function renderGarden(){
+ const pos=[[10,128],[32,178],[54,132],[73,182],[23,220],[58,225],[42,110],[82,130]];
+ document.getElementById('gTotal').textContent=S.flowers.length;
+ const wb=document.getElementById('waterBtn');wb.disabled=!!S.watered;wb.textContent=S.watered?'今日已浇水':'今日浇水';
+ document.getElementById('flowers').innerHTML=S.flowers.slice(0,8).map((f,i)=>'<div class="flower" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'px" data-flower="'+f.id+'">'+flowerSVG(f.type)+'<span>'+FLOWER_NAME[f.type]+'</span></div>').join('');
+}
+function renderOrg(){
+ document.getElementById('orgList').innerHTML=S.orgNeeds.map(n=>'<div class="sub-card">'+
+  '<div class="org-head"><div class="org-logo">'+n.org[0]+'</div><div><div style="font-size:13px;font-weight:600">'+n.org+'<span class="verified">已核验</span></div><div style="font-size:11px;color:var(--muted);margin-top:2px">'+n.need+'</div></div></div>'+
+  '<div style="font-size:12px;margin-bottom:8px">'+n.title+'</div><div style="font-size:11px;color:var(--muted);margin-bottom:10px">'+n.desc+'</div>'+
+  '<button class="ghost" data-org="'+n.id+'" style="width:100%" '+(n.claimed?'disabled':'')+'>'+(n.claimed?'已认领时段':'认领一个时段')+'</button></div>').join('');
+}
+function renderRelay(){
+ const done=S.relaySlots.filter(s=>s.status==='done').length;
+ const people=new Set(S.relaySlots.filter(s=>s.user).map(s=>s.user)).size;
+ document.getElementById('relayCard').innerHTML='<div class="relay-head"><b>善意接力时间轴</b><span>30 天 · 乡村儿童线上陪伴</span></div>'+
+  '<div style="font-size:11px;color:var(--muted)">已完成 '+done+'/30 个时段，由 '+people+' 位接力者接续</div>'+
+  '<div class="progress"><i style="width:'+(done/30*100)+'%"></i></div>'+
+  '<div class="legend-line"><span><i style="background:#DCEFE5"></i>已完成</span><span><i style="background:#F04B4B"></i>进行中</span><span><i style="background:#FFF0E6"></i>待认领</span></div>'+
+  '<div class="slots">'+S.relaySlots.map(s=>'<button class="slot '+s.status+'" data-slot="'+s.day+'" title="第'+s.day+'天">'+s.day+'</button>').join('')+'</div>'+
+  '<button class="primary" id="claimNext">认领下一个时段</button>';
+}
+function renderMapFilters(){
+ document.getElementById('mapFilters').innerHTML=['全部','陪伴','知识','行动','回响'].map(t=>'<button class="'+(mapFilter===t?'active':'')+'" data-mfilter="'+t+'">'+t+'</button>').join('');
+}
+function renderFriends(){
+ const f=[['暖暖','#F08A5D',12],['阿舟','#5B8DEF',9],['林小满','#49B58A',15]];
+ document.getElementById('friends').innerHTML=f.map(x=>'<div class="friend" data-friend="'+x[0]+'"><div class="avatar" style="background:'+x[1]+'">'+x[0][0]+'</div><div>'+x[0]+' · '+x[2]+'朵花</div></div>').join('');
+}
+function renderDiary(){
+ document.getElementById('diary').innerHTML=S.flowers.slice(0,6).map(f=>'<div class="diary-item" data-diary="'+f.id+'">'+FLOWER_NAME[f.type]+'：'+f.from+'<span>'+f.date+' · 已核验，计入小红花</span></div>').join('');
+}
+function renderTasks(){
+ document.getElementById('taskList').innerHTML=TASKS.map(t=>{const joined=S.taskJoined.indexOf(t.id)>=0;return '<div class="task-entry">'+
+  '<div class="task-icon">'+SPROUT+'</div><div class="task-body"><div class="task-title">'+t.title+'<em>'+t.dist+'</em></div><div class="task-desc">'+t.desc+'</div></div>'+
+  '<button class="join-btn" data-task="'+t.id+'" '+(joined?'disabled':'')+'>'+(joined?'已参与':'去参与')+'</button></div>'}).join('');
+}
+function renderReview(){
+ const rate=S.sent.length?Math.round(S.sent.filter(e=>e.echoes.length>0).length/S.sent.length*100):0;
+ const done=S.relaySlots.filter(s=>s.status==='done').length;
+ const relayRate=Math.round(done/S.relaySlots.length*100);
+ const repeat=Math.min(100,60+S.posts.filter(p=>p.echoed||p.helped||p.applied).length*5+S.taskJoined.length*5);
+ document.getElementById('rRate').textContent=rate+'%';
+ document.getElementById('rRelay').textContent=relayRate+'%';
+ document.getElementById('rRepeat').textContent=repeat+'%';
+ const echoes=S.sent.reduce((n,e)=>n+e.echoes.length,0)+S.posts.reduce((n,p)=>n+p.echoes.length,0);
+ const active=S.posts.filter(p=>p.echoed||p.helped||p.applied).length+S.taskJoined.length;
+ const funnel=[['曝光',12480],['发布善意',S.posts.length],['收到回响',echoes],['再次参与',active]];
+ document.getElementById('reviewFunnel').innerHTML=funnel.map(([n,v])=>'<div class="funnel-row"><span>'+n+'</span><i style="width:'+Math.max(4,Math.round(v/12480*100))+'%"></i><b>'+v+'</b></div>').join('');
+ const guards=[['举报率','0.02%','阈值 <0.5%'],['隐私投诉率','0.00%','阈值 <0.1%'],['对原有捐款额影响','+0.3%','阈值 |Δ|<2%'],['异常账号占比','0.11%','阈值 <1%'],['内容先审后发覆盖率','100%','阈值 100%']];
+ document.getElementById('guardCard').innerHTML=guards.map(([n,v,t])=>'<div class="metric-row"><span>'+n+' <small style="color:#B6A9A1">'+t+'</small></span><b>'+v+' <span class="flag ok">达标</span></b></div>').join('');
+ const checks=[['回应率 ≥ 60%',rate>=60,rate+'%'],['7 日再参与率 ≥ 55%',repeat>=55,repeat+'%'],['捐款额无挤出效应',true,'+0.3%']];
+ const pass=checks.every(c=>c[1]);
+ document.getElementById('decisionCard').innerHTML=checks.map(([n,ok,v])=>'<div class="metric-row"><span>'+n+' <small style="color:#B6A9A1">当前 '+v+'</small></span><b><span class="flag '+(ok?'ok':'no')+'">'+(ok?'达标':'未达标')+'</span></b></div>').join('')+
+  '<div style="margin-top:10px;border-radius:10px;padding:10px;background:'+(pass?'#E9F7F0':'#FFF1EC')+';font-size:12px;line-height:1.7;color:'+(pass?'#3B9A72':'#D93A3A')+'">'+(pass?'结论：三项主指标均达标，建议按节奏放量至 20%，继续观察 30 天。':'结论：仍有指标未达标，延长 5% 灰度观察，不进入放量。')+'</div>';
+}
+function openSafety(){
+ showModal('<h3>安全与合规规则</h3>'+
+  '<div class="rule"><h4>01 · 身份与核验</h4><p>微信账号需完成实名与信用校验。只有<b>可被机构核验的服务</b>才进入激励，机构验收后生效；纯分享仅作生活善行记录，不构成公益捐赠、不产生捐赠票据。</p></div>'+
+  '<div class="rule"><h4>02 · 防刷与防串通</h4><p>互认双方存在高频互动或密切关系链时<b>不计入激励</b>；每人每日最多 3 次激励计入，按 10% 比例随机抽查；异常账户延迟到账并提交人工复核。</p></div>'+
+  '<div class="rule"><h4>03 · 内容与隐私</h4><p>发布文本与图片<b>先审后发</b>，未成年人参与需监护人授权；位置按社区级模糊展示，受助者具体位置不公开，用户可随时撤回授权。</p></div>'+
+  '<div class="rule"><h4>04 · 激励口径</h4><p>回音花是独立账本，<b>不与小红花 1:1 兑换</b>；仅可核验服务按次计入小红花，且 T+1 核验后到账；企业配捐由企业出资，用户不出资。</p></div>'+
+  '<div style="font-size:10px;color:var(--muted);line-height:1.7;margin-bottom:12px">以上为演示设定，用于说明机制设计，非腾讯公益官方规则。</div>'+
+  '<div class="modal-actions"><button class="primary" id="safeClose">我知道了</button></div>');
+ document.getElementById('safeClose').onclick=closeModal;
+}
+function renderAll(){renderHeader();renderTabs();renderChips();renderSquare();renderEcho();renderMap();renderGarden();renderOrg();renderRelay();renderMapFilters();renderFriends();renderDiary();renderTasks();renderReview()}
+document.getElementById('tabbar').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)switchTab(b.dataset.tab)});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(b){filter=b.dataset.filter;renderChips();renderSquare()}});
+document.getElementById('postList').addEventListener('click',e=>{
+ const q=e.target.closest('[data-quick]');
+ if(q){const p=S.posts.find(x=>x.id==+q.dataset.id);p.echoes.push(q.dataset.quick);p.echoed=true;save();renderSquare();renderEcho();toast('回响已送出');return}
+ const s=e.target.closest('[data-send]');
+ if(s){const inp=document.querySelector('[data-input="'+s.dataset.send+'"]');const v=inp.value.trim();if(!v){toast('先写一句吧');return}const p=S.posts.find(x=>x.id==+s.dataset.send);p.echoes.push(v);p.echoed=true;save();renderSquare();renderEcho();toast('回响已送出');return}
+ const b=e.target.closest('[data-act]');
+ if(b){const p=S.posts.find(x=>x.id==+b.dataset.id);
+  if(b.dataset.act==='echo'){const box=document.getElementById('echo-'+p.id);box.classList.toggle('open')}
+  else if(b.dataset.act==='apply'){
+   if(p.applied){toast('已经申请过啦');return}
+   p.applied=true;p.help=(p.help||0)+1;save();renderSquare();toast('申请已提交，机构将在 24 小时内联系');addFlower('知识','申请帮助：'+p.text.slice(0,10))
+  }else{
+   if(p.helped){toast('已经帮过啦');return}
+   p.helped=true;p.help=(p.help||0)+1;save();renderSquare();toast('已加入帮忙，你的一朵行动花已种下');addFlower('行动','我也想帮：'+p.text.slice(0,10))
+  }
+ }
+});
+document.getElementById('fab').addEventListener('click',()=>{
+ showModal('<h3>发布一份善意</h3><div class="form-row"><label>善意类型</label><select id="fType"><option>陪伴</option><option>知识</option><option>行动</option><option>求助</option></select></div>'+
+ '<div class="form-row"><label>发生了什么</label><textarea id="fText" rows="4" placeholder="例如：陪邻居奶奶读了半小时报纸…"></textarea></div>'+
+ '<div class="form-row"><label>位置（社区级模糊展示）</label><input id="fLoc" value="望京社区"></div>'+
+ '<div class="form-row"><label>善意分层</label><select id="fLayer"><option value="info">纯信息分享（不进入激励）</option><option value="verify">可核验服务（计入小红花）</option></select></div>'+
+ '<button class="rule-toggle" type="button" id="ruleToggle">安全与激励规则 ›</button>'+
+ '<div class="rule-peek" id="rulePeek">· 纯分享仅作生活善行记录，不构成公益捐赠、不产生捐赠票据。<br>· 可核验服务需双方确认并由机构验收，T+1 核验后计入。<br>· 每人每日最多 3 次激励计入，异常账号不计入激励。</div>'+
+ '<label class="check"><input type="checkbox" id="fAnon" '+(S.privacy.anon?'checked':'')+'> 匿名发布</label>'+
+ '<div class="modal-actions"><button class="ghost" id="fCancel">取消</button><button class="primary" id="fSubmit">发布善意</button></div>');
+ document.getElementById('fCancel').onclick=closeModal;
+ document.getElementById('ruleToggle').onclick=()=>{const p=document.getElementById('rulePeek');p.classList.toggle('open');document.getElementById('ruleToggle').textContent=p.classList.contains('open')?'收起规则 ‹':'安全与激励规则 ›'};
+ document.getElementById('fSubmit').onclick=()=>{
+  const t=document.getElementById('fText').value.trim();if(!t){toast('写点什么再发布吧');return}
+  const ty=document.getElementById('fType').value,layer=document.getElementById('fLayer').value;
+  S.posts.unshift({id:Date.now(),user:document.getElementById('fAnon').checked?'匿名善意':'我',color:'#F04B4B',time:'刚刚',loc:S.privacy.fuzzy?(document.getElementById('fLoc').value||'社区'):'位置已隐藏',type:ty,text:t,tags:[ty,layer==='verify'?'可核验':'纯分享'],echoes:[],help:0,liked:false,echoed:false,helped:false,applied:false});
+  save();closeModal();filter='全部';renderChips();renderSquare();renderEcho();
+  if(layer==='verify'){toast('已发布，待机构 T+1 核验后计入小红花');addFlower(ty,'发布善意：'+t.slice(0,10))}
+  else toast('已发布为纯信息分享，不进入激励');
+ };
+});
+document.querySelectorAll('[data-etab]').forEach(b=>b.addEventListener('click',()=>{echoTab=b.dataset.etab;renderEcho()}));
+document.getElementById('echoList').addEventListener('click',e=>{
+ const w=e.target.closest('[data-wwrite]');
+ if(w){const id=+w.dataset.wwrite;showModal('<h3>写一句回响</h3><div class="form-row"><label>你的回应</label><textarea id="wText" rows="3" placeholder="谢谢你的善意…"></textarea></div><div class="modal-actions"><button class="ghost" id="wCancel">取消</button><button class="primary" id="wSend">写入回响</button></div>');
+  document.getElementById('wCancel').onclick=closeModal;
+  document.getElementById('wSend').onclick=()=>{const v=document.getElementById('wText').value.trim();if(!v){toast('先写一句吧');return}
+   const arr=S[echoTab];const it=arr.find(x=>x.id===id);it.echoes.push(v);if(it.status==='wait')it.status='done';save();closeModal();renderEcho();toast('回响已写入，对方会收到提醒');addFlower('回响','回应：'+it.title.slice(0,10))};return}
+ const r=e.target.closest('[data-relay]');
+ if(r){const it=S[echoTab].find(x=>x.id==+r.dataset.relay);it.status='relay';save();renderEcho();toast('已接力，等待下一位善意接力者')}
+});
+document.getElementById('pins').addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(b)openPin(+b.dataset.pin)});
+document.getElementById('mapSheet').addEventListener('click',e=>{
+ if(e.target.closest('#goRelay')){document.getElementById('mapSheet').classList.remove('open');switchTab('echo');setTimeout(()=>document.getElementById('relayCard').scrollIntoView({behavior:'smooth',block:'start'}),120);return}
+ const b=e.target.closest('[data-join]');if(b){const id=+b.dataset.join;if(S.joined.indexOf(id)<0){S.joined.push(id);save();toast('已认领，地图会记录你的善意');addFlower('行动','地图认领')}openPin(id)}});
+document.getElementById('mapToggle').onclick=()=>{onlyAvailable=!onlyAvailable;renderMap()};
+document.getElementById('waterBtn').onclick=()=>{if(S.watered){toast('今天已经浇过水啦');return}S.watered=true;save();addFlower('回响','今日浇水');toast('浇水成功，回音花 +1（花园内权益）')};
+document.getElementById('visitBtn').onclick=()=>{document.getElementById('friends').scrollIntoView({behavior:'smooth',block:'center'});toast('已定位到邻居的花园，点开头像串门')};
+document.getElementById('flowers').addEventListener('click',e=>{const b=e.target.closest('[data-flower]');if(b){const f=S.flowers.find(x=>x.id==+b.dataset.flower);showModal('<h3>'+FLOWER_NAME[f.type]+'</h3><p style="font-size:13px;line-height:1.8;color:var(--muted)">来自：'+f.from+'<br>时间：'+f.date+'<br>状态：'+(f.credit?'已核验，计入小红花':'生活善行记录，仅作花园留痕，不进入激励')+'</p><div class="modal-actions"><button class="primary" id="dClose">知道了</button></div>');document.getElementById('dClose').onclick=closeModal}});
+document.getElementById('orgList').addEventListener('click',e=>{
+ const b=e.target.closest('[data-org]');if(!b)return;
+ const n=S.orgNeeds.find(x=>x.id==+b.dataset.org);if(n.claimed)return;n.claimed=true;save();renderOrg();
+ toast('已认领一个时段，等待机构确认');addFlower('陪伴','机构任务：'+n.title.slice(0,10));
+});
+document.getElementById('relayCard').addEventListener('click',e=>{
+ if(e.target.closest('#claimNext')){
+  const s=S.relaySlots.find(x=>x.status==='todo');
+  if(!s){toast('30 个时段已全部认领');return}
+  s.status='doing';s.user='我';s.note='进行中：我正在陪伴';save();renderRelay();renderEcho();
+  toast('已认领第 '+s.day+' 天，接力成功');addFlower('陪伴','接力第'+s.day+'天');return;
+ }
+ const b=e.target.closest('[data-slot]');if(!b)return;
+ const s=S.relaySlots.find(x=>x.day==+b.dataset.slot);
+ const label={todo:'待认领',doing:'进行中',done:'已完成'}[s.status];
+ const can=s.status==='todo',finish=s.status==='doing';
+ showModal('<h3>第 '+s.day+' 天 · '+label+'</h3><p style="font-size:13px;line-height:1.8;color:var(--muted)">'+s.note+'<br>接力者：'+(s.user||'暂无')+'</p><div class="modal-actions">'+
+  (can?'<button class="ghost" id="slotCancel">取消</button><button class="primary" id="slotClaim">认领这个时段</button>':finish?'<button class="ghost" id="slotCancel">取消</button><button class="primary" id="slotDone">完成陪伴</button>':'<button class="primary" id="slotCancel">知道了</button>')+'</div>');
+ document.getElementById('slotCancel').onclick=closeModal;
+ if(can)document.getElementById('slotClaim').onclick=()=>{s.status='doing';s.user='我';s.note='进行中：我正在陪伴';save();closeModal();renderRelay();renderEcho();toast('已认领第 '+s.day+' 天');addFlower('陪伴','接力第'+s.day+'天')};
+ if(finish)document.getElementById('slotDone').onclick=()=>{s.status='done';s.note='已完成 30 分钟线上陪伴';save();closeModal();renderRelay();renderEcho();toast('第 '+s.day+' 天已完成，进度 +1，计入小红花');addFlower('陪伴','完成接力第'+s.day+'天',true)};
+});
+document.getElementById('mapFilters').addEventListener('click',e=>{const b=e.target.closest('[data-mfilter]');if(b){mapFilter=b.dataset.mfilter;renderMapFilters();renderMap()}});
+document.getElementById('privacyBtn').onclick=()=>{
+ showModal('<h3>地图隐私设置</h3>'+
+  '<div class="toggle-row"><span>社区级模糊位置</span><button class="toggle '+(S.privacy.fuzzy?'on':'')+'" data-priv="fuzzy"></button></div>'+
+  '<div class="toggle-row"><span>发布时使用匿名位置</span><button class="toggle '+(S.privacy.anon?'on':'')+'" data-priv="anon"></button></div>'+
+  '<div class="toggle-row"><span>不公开受助者位置</span><button class="toggle '+(S.privacy.hideReceiver?'on':'')+'" data-priv="hideReceiver"></button></div>'+
+  '<div class="modal-actions" style="margin-top:14px"><button class="primary" id="pDone">完成</button></div>');
+ document.querySelectorAll('[data-priv]').forEach(t=>t.onclick=()=>{const k=t.dataset.priv;S.privacy[k]=!S.privacy[k];t.classList.toggle('on',S.privacy[k]);save();renderMap()});
+ document.getElementById('pDone').onclick=()=>{closeModal();toast('隐私设置已保存')};
+};
+document.getElementById('friends').addEventListener('click',e=>{
+ const b=e.target.closest('[data-friend]');if(!b)return;
+ showModal('<h3>'+b.dataset.friend+'的花园</h3><p style="font-size:13px;line-height:1.8;color:var(--muted)">TA 的花园里已经开出了回音花，最近一次来自一次线上陪伴。串门可以留下一句鼓励。</p><div class="modal-actions"><button class="primary" id="frClose">留下一句鼓励</button></div>');
+ document.getElementById('frClose').onclick=()=>{closeModal();toast('鼓励已送到邻居的花园')};
+});
+document.getElementById('taskList').addEventListener('click',e=>{
+ const b=e.target.closest('[data-task]');if(!b)return;
+ const id=+b.dataset.task;if(S.taskJoined.indexOf(id)>=0)return;
+ S.taskJoined.push(id);save();renderTasks();renderEcho();toast('已加入任务，记得完成后回来打卡');addFlower('行动','附近任务：'+(TASKS.find(x=>x.id===id).title));
+});
+document.getElementById('resetBtn').onclick=()=>{try{localStorage.removeItem('kindness-demo-v2')}catch(e){}location.reload()};
+function exitReview(){switchTab(lastUserTab)}
+document.getElementById('reviewBtn').onclick=()=>tab==='review'?exitReview():switchTab('review');
+document.getElementById('reviewSideBtn').onclick=()=>tab==='review'?exitReview():switchTab('review');
+document.getElementById('backToDemo').onclick=exitReview;
+document.getElementById('safetyBtn').onclick=openSafety;
+document.querySelectorAll('[data-safety]').forEach(b=>b.addEventListener('click',openSafety));
+document.getElementById('diary').addEventListener('click',e=>{
+ const b=e.target.closest('[data-diary]');if(!b)return;
+ const f=S.flowers.find(x=>x.id==+b.dataset.diary);
+ showModal('<h3>'+FLOWER_NAME[f.type]+'</h3><p style="font-size:13px;line-height:1.8;color:var(--muted)">'+f.from+'<br>'+f.date+'<br>'+(f.credit?'已核验，计入小红花':'生活善行记录，仅作花园留痕，不进入激励')+'</p><div class="modal-actions"><button class="primary" id="dyClose">知道了</button></div>');
+ document.getElementById('dyClose').onclick=closeModal;
+});
+renderAll();
+</script>
+</body>
+</html>
